@@ -72,7 +72,8 @@ parts:
         version="$version-beta"
       fi
 
-      version="${version}$(git describe --tags | sed 's,^v[^-]\+,,')"
+      # A checkout without tags still needs a distinct, valid Snap version.
+      version="${version}$(git describe --tags --always | sed -E 's,^[[:xdigit:]]+$,-g&,; s,^v[^-]+,,')"
 
       craftctl set version="$version"
     override-build: |

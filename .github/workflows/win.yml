@@ -227,6 +227,12 @@ jobs:
           -D DESKTOP_APP_DISABLE_CRASH_REPORTS=OFF ^
           %TDESKTOP_BUILD_DEFINE%
 
+          rem Bound cl.exe across MSBuild projects, including /MP inside Telegram.vcxproj.
+          if not defined TDESKTOP_BUILD_GENERATOR if not "%TDESKTOP_BUILD_ARCH%"=="arm" (
+            set UseMultiToolTask=true
+            set EnforceProcessCountAcrossBuilds=true
+            set CL_MPCount=2
+          )
           cmake --build ..\out --config Debug --parallel
 
       - name: Move artifact.

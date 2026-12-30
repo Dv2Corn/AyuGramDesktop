@@ -59,6 +59,11 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
+      - name: Free up some disk space.
+        uses: jlumbroso/free-disk-space@ceedf095f4ec1a097402bc6bd80831f2e1a6fde6
+        with:
+          tool-cache: true
+
       - name: First set up.
         run: |
           sudo iptables -P FORWARD ACCEPT
@@ -66,13 +71,6 @@ jobs:
           sudo usermod -aG lxd $USER
           sudo lxd init --auto
           sudo lxd waitready
-
-      - name: Free up some disk space.
-        uses: samueldr/more-space-action@97048bd0df83fb05b5257887bdbaffc848887673
-        with:
-          enable-remove-default-apt-patterns: false
-          enable-lvm-span: true
-          lvm-span-mountpoint: /var/snap/lxd/common/lxd/storage-pools/default/containers
 
       - name: Telegram Desktop snap build.
         run: sudo -u $USER snap run snapcraft --verbosity=debug
